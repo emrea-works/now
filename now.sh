@@ -1,8 +1,6 @@
-
 #!/bin/bash
 
 FORMAT=""
-CLIP=""
 
 while [ $# -gt 0 ]; do
   case $1 in
@@ -48,9 +46,6 @@ while [ $# -gt 0 ]; do
     --time-underscore )
       FORMAT="%H_%M"
       ;;
-    -c | --clip )
-      CLIP="xclip -sel clip"
-      ;;
     * )
       echo "Invalid option: $1"
       exit 1
@@ -64,9 +59,5 @@ if [ -z "$FORMAT" ]; then
 fi
 
 OUTPUT=$(date +"$FORMAT")
-
-if [ -n "$CLIP" ]; then
-  echo "$OUTPUT" | $CLIP
-fi
-
+echo "$OUTPUT" | xclip -sel clip
 echo "$OUTPUT"
